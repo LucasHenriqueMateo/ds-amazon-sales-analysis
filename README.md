@@ -1,44 +1,65 @@
-# Amazon Sales Data Analysis 📊
+# Amazon Sales Data Analysis
 
-Este projeto realiza uma análise exploratória e limpeza de dados (EDA) de um conjunto de dados com mais de 1.000 produtos da Amazon, focando em avaliações, ratings e métricas de preços.
+Exploratory analysis of 1,464 Amazon India products covering pricing structure, discount patterns, customer ratings, and category engagement.
 
-## 📋 Descrição do Projeto
-O notebook analisa o "Amazon Sales Dataset", extraindo insights sobre o comportamento dos consumidores, a distribuição de preços e a popularidade das categorias de produtos. O objetivo principal é limpar os dados brutos e visualizar as relações entre descontos, classificações (ratings) e volume de vendas.
+---
 
-## 🎯 Objetivo
-- Realizar a limpeza de tipos de dados (conversão de strings de preços/porcentagens para numéricos).
-- Tratar valores ausentes (imputação pela mediana em `rating_count`).
-- Analisar a distribuição de preços e descontos.
-- Identificar correlações entre métricas de avaliação e contagem de ratings.
+## Key Results
 
-## 🚀 Fluxo de Trabalho
-1.  **Input**: Download e extração do dataset via Kaggle API.
-2.  **Data Preparation**: Carregamento dos dados e análise inicial de tipos/nulos.
-3.  **Data Cleaning**: 
-    - Remoção de símbolos de moeda (₹) e vírgulas.
-    - Conversão de `discounted_price`, `actual_price`, `discount_percentage` e `rating` para tipos float.
-    - Tratamento de nulos na coluna `rating_count`.
-4.  **EDA (Análise Exploratória)**:
-    - Estatísticas descritivas.
-    - Visualização da distribuição de preços com Histogramas e KDE.
-    - Análise de dispersão e correlação.
+| Metric | Value |
+|---|---|
+| Products analyzed | 1,464 |
+| Average discounted price | ₹3,126 (median ₹799) |
+| Average actual price | ₹5,447 (median ₹1,650) |
+| Average discount | 47.7% (median 50%) |
+| Max discount observed | 94% |
+| Average rating | 4.10 / 5.00 |
+| Price correlation (actual × discounted) | 0.96 |
+| Outliers in discounted price | 217 products |
+| Top category by total ratings | Headphones & Earbuds — 4,204,939 ratings |
 
-## 🛠️ Técnicas e Bibliotecas Utilizadas
-- **Python**: Linguagem principal.
-- **Pandas**: Manipulação e tratamento de dados estruturados.
-- **Matplotlib/Seaborn**: Visualização de dados e plotagem de gráficos estatísticos.
-- **Zipfile/OS**: Gerenciamento de arquivos do sistema.
+---
 
-## 📈 Principais Resultados
-- **Distribuição de Preços**: O conjunto de dados apresenta uma distribuição assimétrica à direita (right-skewed), onde a maioria dos produtos custa menos de ₹1.000, mas existem outliers que chegam a ₹77.990.
-- **Qualidade dos Dados**: Identificou-se a necessidade de limpeza rigorosa em colunas que misturavam caracteres especiais com valores numéricos.
-- **Ratings**: A maioria dos produtos possui classificações acima de 4.0, indicando um viés de catálogo para produtos bem avaliados.
+## Highlights
 
-## 💻 Como executar o notebook
-1.  Certifique-se de ter o Python instalado.
-2.  Instale as dependências:
-    ```bash
-    pip install -r requirements.txt
-    ```
-3.  Coloque suas credenciais do Kaggle (`kaggle.json`) para permitir o download automático dos dados ou baixe manualmente o [Amazon Sales Dataset](https://www.kaggle.com/datasets/karkavelrajaj/amazon-sales-dataset).
-4.  Abra o arquivo `amazon-sales-data-analysis.ipynb` em um ambiente Jupyter ou VS Code e execute as células sequencialmente.
+- **Discounted and actual prices move almost in lockstep (r = 0.96):** the discount amount scales with the original price, so expensive products still cost more after discount — relative savings do not level the playing field.
+- **Half of all products are discounted 50% or more**, with discounts ranging from 32% (25th percentile) to 63% (75th percentile); a small slice reaches 94%, suggesting aggressive clearance or promotional pricing on select SKUs.
+- **Price does not drive ratings (r = 0.12):** consumers rate cheap and expensive products almost identically, which means quality perception is driven by factors outside of price, such as product description accuracy and post-purchase experience.
+- **Higher-priced products carry lower discount percentages (r = −0.24):** premium items are positioned on perceived value, not promotional depth — discounting them heavily could signal lower quality.
+- **Rating counts are extremely skewed** — mean is 18,289 but median is only 5,179 — meaning a handful of products absorb the vast majority of reviews while most receive limited visibility.
+- **Electronics dominates consumer engagement:** the top four categories by total ratings are all electronics subcategories, led by Headphones (4.2M ratings), USB Accessories (3.6M), Smartphones (2.5M), and TV Accessories (1.9M).
+
+---
+
+## Notebook Structure
+
+| Section | Description |
+|---|---|
+| Input | Dataset download from Kaggle and initial load into a DataFrame |
+| Data Preparation | Null value inspection; `rating_count` converted to numeric and null rows filled with median |
+| Data Cleaning | Currency symbols and formatting removed from price columns; types converted to float; one row with null rating dropped |
+| EDA | Distributions of discounted price, actual price, discount percentage, rating, and rating count; scatter plot of rating vs. price; total ratings aggregated by category |
+| Outlier Detection and Handling | IQR-based outlier identification for `discounted_price` (217) and `actual_price` (213); scatter plots with bounds |
+| Correlation Analysis | Label encoding of `category`; heatmap of the full correlation matrix |
+| Key Insights | Summary of the five main analytical findings |
+
+---
+
+## Stack
+
+`pandas` · `numpy` · `matplotlib` · `seaborn` · `scikit-learn`
+
+---
+
+## How to Run
+
+1. Open a new Kaggle notebook and attach the dataset **Amazon Sales Dataset** by karkavelrajaj.
+2. Confirm the CSV path is `/kaggle/working/amazon.csv` after extraction (the notebook handles the unzip automatically).
+3. Run all cells in order — no additional configuration is required.
+4. The Kaggle environment already includes all required libraries; no `pip install` steps are needed.
+
+---
+
+## Data Source
+
+[https://www.kaggle.com/datasets/karkavelrajaj/amazon-sales-dataset](https://www.kaggle.com/datasets/karkavelrajaj/amazon-sales-dataset)
